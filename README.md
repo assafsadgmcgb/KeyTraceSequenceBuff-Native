@@ -1,4 +1,8 @@
-# KeyTraceSequenceBuff Native 0.3.10
+# KeyTraceSequenceBuff Native 0.3.12
+
+同一槽位的搓招 Buff 生效期间，重复完成该指令不会刷新时长或再次弹出 HUD 提示。标记被攻击消耗或自然到期后，下一次完整输入即可重新触发。各槽位独立判断。
+
+摇杆完成一圈后立即开始按新一圈计数。新一圈能否触发取决于该槽位的 Buff 是否已经消失。双推仍以回中区分两次推入。
 
 - 长组合的输入历史能容纳回中和修饰键事件。合法的 16 步规则可以完整匹配。
 - ESP 缺少某个标记法术时只停用相应槽位。缺少防御法术时独立停用防御标记。日志会标出缺失项。
@@ -51,7 +55,7 @@
 
 游戏内菜单位于 **SKSE Menu Framework 3 → KeyTraceSequenceBuff → Commands**。已有中文版框架可沿用其中文主字体。菜单默认中文，也可切换 English 并保存。未使用菜单框架时可直接编辑 INI。请退出游戏后编辑，或用菜单的「重读设置与翻译」。若曾装普通 ESP 版，使用旧版安装前的测试存档。替换旧轻量版时，关闭旧模组，以免 DLL 和 INI 的覆盖顺序混淆。
 
-已有 v0.3.x 时，把 v0.3.10 更新包作为单独模组放在旧版之后，继续读取原来的 INI。更新包内的 ESP-FE 与 DLL 需一起覆盖。既有 OAR 条件可继续使用。
+已有 v0.3.x 时，把 v0.3.12 更新包作为单独模组放在旧版之后，继续读取原来的 INI。更新包内的 ESP-FE 与 DLL 需一起覆盖。既有 OAR 条件可继续使用。
 
 ## 手势与自定义
 
@@ -89,3 +93,4 @@ v0.3.5 使用截取输入队列时的时间判断标记到期。下一批队列�
 已构建 Windows x64 DLL 并运行手势及防御窗口离线测试。安装包检查 ESL 标记、81 个自有记录的 FormID、法术效果链接及 ZIP 完整性。ESP 的 xEdit 检查结果以 `docs/build.json` 为准。尚待游戏内验证防御动画事件是否传到插件、OAR 的选招时序以及下一击回退。日志位于虚拟 Data 下 `SKSE/Plugins/KeyTraceSequenceBuffNative.log`，MO2 可能将新日志放进 Overwrite。
 
 构建方式见 build.ps1 和 SKSE-CONTEXT.md。源码包附有对应的第三方源代码。构建脚本的 tools 路径使用微软 x64 MSVC 14.51、Windows SDK 10.0.26100 和 CommonLibSSE-NG 7.2.0 的发布包布局。从 CommonLibSSE-NG 7.2.0 发布页获取 CMake x64 预编译包，解压到 tools；发布包 SHA256 记录在 build.json。ESP 构建时将原始模板 ZIP 路径传给 package.py。
+
